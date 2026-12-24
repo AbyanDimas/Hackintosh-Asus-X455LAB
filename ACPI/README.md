@@ -1,112 +1,76 @@
-<img align="left" height=100 src="https://github.com/JaemanPratama/Hackintosh-Asus-A455LA-X455LA-Broadwell-SERIES/blob/main/ACPI/Image/homepage.png"> 
+# Dokumentasi ACPI — ASUS X455LA / X455LAB (OpenCore 1.0.8)
 
-### Penambalan ACPI:
+Folder aktif yang dipakai saat boot berada di **[`EFI/OC/ACPI/`](../EFI/OC/ACPI/)**.  
+*(Folder `ACPI/SSDT/` di dalam direktori ini adalah arsip legacy dari repository upstream `JaemanPratama/Hackintosh-Asus-X455LAB`.)*
 
+---
 
-------
+## 1. Daftar 15 SSDT Aktif (`EFI/OC/ACPI/`)
 
+| File | Status | Fungsi |
+| --- | :---: | --- |
+| `SSDT-AC0.aml` | ✅ ON | Perbaikan deteksi status adaptor AC |
+| `SSDT-ALS0.aml` | ✅ ON | Perangkat *Ambient Light Sensor* palsu (untuk dukungan brightness/SMC) |
+| `SSDT-BATT.aml` | ✅ ON | Patch metode EC baterai (berpasangan dengan patch `FBST`/`_BIX`/`BIFA`/`SMBR`/`SMBW`/`ECSB`) |
+| `SSDT-EC.aml` | ✅ ON | Membuat perangkat `EC` palsu (`ACID0001`) di `\_SB.PCI0.LPCB` untuk macOS |
+| `SSDT-FAN0.aml` | ✅ ON | Patch pembacaan tachometer fan (berpasangan dengan `TACH -> XACH`) |
+| `SSDT-FN.aml` | ✅ ON | **Hotpatch Fn Keys tanpa `AsusSMC`** — langsung mengirim `Notify (\_SB.PCI0.LPCB.PS2K, ...)` |
+| `SSDT-GPRW.aml` | ✅ ON | Mencegah *instant wake* USB/EC saat S3 Sleep (berpasangan dengan `GPRW -> XPRW`) |
+| `SSDT-HPET.aml` | ✅ ON | Perbaikan konflik IRQ HPET/RTC/TIMR (hanya IRQ `{0, 8, 11}`, tidak bentrok dengan IRQ `12` PS/2 touchpad) |
+| `SSDT-MEM2.aml` | ✅ ON | Menambahkan perangkat `MEM2` di ACPI |
+| `SSDT-PMC.aml` | ✅ ON | Dukungan native NVRAM `PMC` |
+| `SSDT-PNLF.aml` | ✅ ON | Mengaktifkan kontrol backlight layar internal (`AppleBacklightDisplay`) |
+| `SSDT-PRGEN.aml` | ✅ ON | Power Management CPU (`XCPM` + `cf-frequency-data` untuk `CPUFriend.kext`) |
+| `SSDT-PWRB.aml` | ✅ ON | Menambahkan perangkat tombol power (`PWRB`) |
+| `SSDT-SBUS-MCHC.aml` | ✅ ON | Dukungan SMBus & MCHC |
+| `SSDT-UIAC.aml` | ✅ ON | Konfigurasi port USB ACPI (pelengkap `USBPorts.kext`) |
 
-1. Unduh dan instal [MaciASL](https://github.com/acidanthera/MaciASL/releases) jika Anda belum memilikinya.
-2. Buang tabel ACPI asli Anda. Ada beberapa cara untuk melakukan ini, menggunakan Clover, Hackintool, Linux. Lihat [di sini]([https://khronokernel.github.io/Getting-Started-With-ACPI/Manual/dump.html](https://dortania.github.io/Getting-Started-With-ACPI/Manual/dump.html#from-clover)).  
-3. Di Terminal, bongkar tabel ACPI yang disalin dengan "iasl -dl DSDT.aml". Untuk tujuan Saya, satu-satunya file yang benar-benar penting adalah DSDT.dsl
+---
 
-- File DSDT Anda akan digunakan sebagai tabel referensi dalam menentukan apa yang perlu ditambal dan tambalan apa yang perlu ditambahkan.
+## 2. Detail `SSDT-FN.aml` (Direct `PS2K` — Tanpa `AsusSMC`)
 
-4. Sumber file patch **SSDT\.dsl** terletak di folder `patches`.
-5. Lihat folder `EFI-OpenCore` saya untuk melihat patch mana yang sedang saya gunakan.
-6. Jika **Asus X455L**, sebagian besar hotpatches saya yang dikompilasi dan kemungkinan dapat disalin langsung ke pengaturan Anda. Namun, beberapa tambalan mungkin memerlukan direktori atau variabel tertentu untuk diubah tergantung pada perangkat keras Anda (periksa DSDT Anda sendiri yang dibongkar). Untuk ini, edit file patch .dsl. Juga, perhatikan bahwa beberapa tambalan SSDT juga memerlukan tambalan OpenCore/ Clover ACPI yang menyertainya agar berfungsi.
+Pada unit ini `AsusSMC.kext` **dinonaktifkan** karena timer polling EC periodiknya menyebabkan *jumping cursor* pada touchpad ELAN `ETD0108`. Sebagai gantinya, metode EC query `_Qxx` pada `Scope (_SB.PCI0.LPCB.EC0)` langsung mengirim notifikasi scancode ke `VoodooPS2Keyboard` (`\_SB.PCI0.LPCB.PS2K`):
 
-- Cara yang baik untuk melihat apakah Anda perlu mengedit dan mengkompilasi patch SSDT Anda sendiri adalah dengan membandingkan DSDT.dsl Anda dengan milik saya dari versi BIOS yang sama.
+| Metode EC | Tombol Fisik | Aksi pada `Darwin` | Fungsi macOS |
+| --- | --- | --- | --- |
+| `_Q0A` | `Fn+F1` | *(no-op / melewati `XQ0A`)* | Mencegah trigger hibernate otomatis |
+| `_Q0B` | `Fn+F2` | `\_SB.ATKD.IANE (0x7D)` + `XQ0B` | Airplane mode (hanya aktif jika `AsusSMC` dipakai) |
+| `_Q0C` | `Fn+F3` | `Notify (PS2K, 0x0367)` (`F16`) | **Mission Control** (diikat via `AppleSymbolicHotKeys` ID `32`) |
+| `_Q0D` | `Fn+F4` | `Notify (PS2K, 0x0368)` (`F17`) | **Launchpad** (diikat via `AppleSymbolicHotKeys` ID `160`) |
+| `_Q0E` | `Fn+F5` | `Notify (PS2K, 0x0365)` (`F14`) | **Brightness Down** |
+| `_Q0F` | `Fn+F6` | `Notify (PS2K, 0x0366)` (`F15`) | **Brightness Up** |
+| `_Q13` | `Fn+F10` | `Notify (PS2K, 0x0420)` | **Mute** |
+| `_Q14` | `Fn+F11` | `Notify (PS2K, 0x042E)` | **Volume Down** |
+| `_Q15` | `Fn+F12` | `Notify (PS2K, 0x0430)` | **Volume Up** |
+| `_Q6C` | `Fn+Panah Kiri` | `Notify (PS2K, 0x0410)` | **Previous Track** |
+| `_Q6D` | `Fn+Panah Kanan` | `Notify (PS2K, 0x0419)` | **Next Track** |
+| `_Q6E` | `Fn+Panah Atas` | `Notify (PS2K, 0x0422)` | **Play / Pause** |
+| `_Q6F` | `Fn+Panah Bawah` | `Notify (PS2K, 0x0422)` | **Play / Pause** |
+| `_Q71` | *(media key)* | `Notify (PS2K, 0x0422)` | **Play / Pause** |
+| `_Q72` | *(media key)* | `Notify (PS2K, 0x0410)` | **Previous Track** |
+| `_Q73` | *(media key)* | `Notify (PS2K, 0x0419)` | **Next Track** |
 
-- Jika DSDT sumber Anda cukup mirip (berkenaan dengan item tertentu dalam patch ACPI ini) dengan milik saya. Selamat! Anda cukup mencoba tambalan terkompilasi saya. Namun, jika berbeda, harap periksa catatan ini dengan cermat dan buat patch SSDT Anda sendiri.  
+> Sumber mapping `_Q13`–`_Q15` dan `_Q6C`–`_Q6F` dirujuk dari DSDT seri serupa ([`asepms92/Hackintosh-ASUS-A455LF-Notebook`](https://github.com/asepms92/Hackintosh-ASUS-A455LF-Notebook)) dan telah diverifikasi langsung pada ASUS X455LA.
 
-7. Setelah Anda memiliki tambalan ACPI yang dikompilasi, letakkan di `EFI/OC/ACPI/` dan pastikan untuk membuat entri yang cocok di dalam bagian `ACPI/Add/` OpenCore `config.plist`.
+---
 
-# Catatan Hotpatching
+## 3. Daftar `ACPI -> Patch` (29 Entri di `EFI/OC/config.plist`)
 
-- Patch ACPI sumber adalah `.dsl` Edit ini sesuai kebutuhan.
-- Patch ACPI yang dikompilasi adalah `.aml` Setelah dikompilasi, patch ini menjadi milik `EFI/OC/ACPI`.
-- Patch OpenCore adalah patch untuk `config.plist`
+| Kelompok | Patch Rename | Count | TableSignature |
+| --- | --- | :---: | :---: |
+| **IRQ / HPET** | `HPET _CRS -> XCRS`, `RTC IRQ 8 Patch`, `TIMR IRQ 0 Patch` | `0` | Any |
+| **Sleep** | `GPRW -> XPRW` (`4750525702 -> 5850525702`) | `0` | Any |
+| **Baterai & Fan** | `FBST -> XBST`, `_BIX -> XBIX`, `BIFA -> XIFA`, `SMBR -> XMBR`, `SMBW -> XMBW`, `ECSB -> XCSB`, `TACH -> XACH` | `0` | Any |
+| **Fn / EC Query (dasar)** | `_Q0A -> XQ0A`, `_Q0B -> XQ0B`, `_Q0C -> XQ0C`, `_Q0D -> XQ0D`, `_Q0E -> XQ0E`, `_Q0F -> XQ0F`, `_Q11 -> XQ11`, `_Q6F -> XQ6F`, `_Q71 -> XQ71`, `_Q72 -> XQ72`, `_Q73 -> XQ73`, `_Q76 -> XQ76` | `1` | Any |
+| **Fn / Volume & Media** | `_Q13 -> XQ13`, `_Q14 -> XQ14`, `_Q15 -> XQ15`, `_Q6C -> XQ6C`, `_Q6D -> XQ6D`, `_Q6E -> XQ6E` | `1` | `DSDT` |
 
-## Beberapa tambalan di sini mungkin tidak digunakan. Lihat folder OpenCore-EFI saat ini untuk melihat mana yang sedang saya gunakan. Sementara patch lain mungkin diperlukan kasus per kasus, seperti patch Baterai/Sleep.
+---
 
-## Beberapa mesin adalah `LPC` dan beberapa lainnya adalah`LPCB`. Silakan periksa DSDT Anda sendiri dan modifikasi patch sesuai kebutuhan.
-
-> ### SSDT-BATT-Asus-X455L - Mengaktifkan Status Baterai di macOS 
-
-**Perlu `OpenCore Patches/ AsusBatt.plist`** 
-
-> ### SSDT-_SB.CPU0.aml - Mengaktifkan Manajemen Daya Intel Asli
-
-Jalur prosesor adalah `_SB.CPU0`  
-Mengapa?: Pencarian `Processor` di DSDT, ganti nama `PR` ke variabel lain sesuai kebutuhan.
-
+## Catatan Kompilasi Ulang `.dsl`
+Jika Anda ingin memodifikasi file `.aml`, selalu decompile & compile menggunakan `iasl` (atau MaciASL) dan pastikan hasil kompilasi **0 Errors, 0 Warnings**:
+```bash
+iasl -d SSDT-FN.aml
+# edit SSDT-FN.dsl sesuai kebutuhan
+iasl SSDT-FN.dsl
 ```
-    Scope (_PR)
-    {
-        Processor (CPU0, 0x01, 0x00001810, 0x06){}
-        Processor (CPU1, 0x02, 0x00001810, 0x06){}
-        Processor (CPU2, 0x03, 0x00001810, 0x06){}
-        Processor (CPU3, 0x04, 0x00001810, 0x06){}
-        Processor (CPU4, 0x05, 0x00001810, 0x06){}
-        Processor (CPU5, 0x06, 0x00001810, 0x06){}
-        Processor (CPU6, 0x07, 0x00001810, 0x06){}
-        Processor (CPU7, 0x08, 0x00001810, 0x06){}
-    }
-```
-
-> ### SSDT-PNLF 
- 
-- Mengaktifkan Manajemen Kecerahan di macOS
-
-> ### SSDT-EC-LAPTOP - Buat pengontrol tertanam palsu yang disebut `EC`
-
-- EC yang ada mungkin tidak kompatibel dengan macOS, jadi yang palsu dibuat.
-
-> ### SSDT-AC0
-
-### Menyelesaikan masalah Deteksi Adaptor AC
-
-- Jika adaptor AC terpasang saat boot/saat OS dimuat, status baterai di bilah menu terus menunjukkannya sebagai terpasang meskipun terputus. Tingkat pengisian daya baterai tidak mencatat perubahan (terus menunjukkan tingkat pengisian yang sama seperti saat boot).
-
-- Jika adaptor tidak terpasang saat boot/saat OS dimuat, baterai akan terlihat habis dan tingkat pengisian daya menurun pada tingkat yang dapat dipercaya (mungkin tingkat yang akurat). Jika pengisi daya kemudian dicolokkan, persentase tingkat pengisian daya meningkat, tetapi status baterai di bilah menu tidak mencerminkan fakta bahwa pengisi daya dicolokkan.
-
-> ### SSDT-ACAP
-
-- Beberapa implementasi ACPI adaptor AC tidak memberi tahu host ACPI perubahan status adaptor AC.
-
-- SSDT ini dapat digunakan untuk memperbaikinya dengan memasangkan dengan ACPIPoller.kext.
-
-> ### SSDT-ALS0
-
-- Perangkat sensor cahaya ambient palsu
-
-> ### SSDT-FAN
-
-- kontrol kipas khusus pada laptop ASUS `Hanya Kosmetik Untuk Laptop Ini`
-
-> ### SSDT-GPRW
-
-- Patch Bangun Instan
-
-> ### SSDT-HPET
-
-- Memperbaiki Konflik IRQ
-
-> ### SSDT-MEM2
-
-- Menambahkan MEM2 di Acpi
-
-> ### SSDT-Fn-Brightness
-
-- perbaiki kecerahan dengan kunci fn 
-
-> ### SSDT-PWRB
-
-- Menambahkan PWRB di Acpi
-
-> ### SSDT-SBUS-MCHC
-
-- Memperbaiki dukungan SMBus
-
-
+Jangan lupa validasi `EFI/OC/config.plist` dengan `ocvalidate` versi **1.0.8** setiap kali mengubah `ACPI -> Add` atau `ACPI -> Patch`.

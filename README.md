@@ -1,412 +1,230 @@
-<img align="left" width="80" height="90" src="https://user-images.githubusercontent.com/89202419/166133932-f82c08c0-5470-4135-afee-6e23591a8344.png#gh-light-mode-only">
-
-<img align="left" width="80" height="90" src="https://user-images.githubusercontent.com/89202419/166133471-6976f2b1-1b2c-4263-924d-e10991507e30.png#gh-dark-mode-only">
-
-## ASUS X455LAB WX668D Opencore Hackintosh
-
-***OpenCore EFI untuk Asus X455LAB*** 
-
-
-
-
-
-[![](https://img.shields.io/badge/Reposity-JaemanPratama-informational?style=flat&logo=apple&logoColor=white&color=9debeb)](https://github.com/JaemanPratama)
-[![](https://img.shields.io/badge/Telegram-HackintoshLover-informational?style=flat&logo=telegram&logoColor=white&color=5fb659)](https://t.me/HackintoshLover)
-[![](https://img.shields.io/badge/Facebook-HackintoshIndonesia-informational?style=flat&logo=facebook&logoColor=white&color=3a4dc9)](https://www.facebook.com/groups/hackintosh.indonesia)
-
-
-> :warning: **PERINGATAN:**
-Ini bukan panduan atau folder EFI plug-and-play, lihat [Dortania](https://dortania.github.io/getting-started/) sebelum melakukan apa pun. Saya tidak bertanggung jawab atas kerusakan apa pun. Konfigurasi OpenCore ini dioptimalkan untuk perangkat keras khusus saya, jadi harap gunakan hanya sebagai referensi atau jika Anda memiliki perangkat keras yang sama/serupa.!
-
-<img src="https://user-images.githubusercontent.com/89202419/166002855-8d96a3a2-bc06-4173-80f5-3c17eadb5c23.png#gh-light-mode-only" width="50%" height="50%">
-
-<img src="https://user-images.githubusercontent.com/89202419/166133645-eeff932b-2be4-4542-a322-989122b623b4.png#gh-dark-mode-only" width="50%" height="50%">
-
-
-```
-Jika Anda memilih untuk menggunakan EFI ini, berarti Anda setuju untuk mengambil risiko menggunakan EFI ini
-EFI ini bisa saja tidak stabil di laptop anda
-Saya tidak bertanggung jawab atas kerugian yang disebabkan oleh penggunaan EFI ini
-GUNAKAN DENGAN RISIKO ANDA SENDIRI !
-```
-
-### :mag_right: Akses Cepat
-- [Koleksi Acpi](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/ACPI)
-  - [Hotpatch Acpi Opencore](https://github.com/jsassu20/OpenCore-HotPatching-Guide)
-  - [Paduan Dortania Patch SSDT](https://dortania.github.io/Getting-Started-With-ACPI/ssdt-methods/ssdt-easy.html)
-- [Aktifkan Fitur Touchpad](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Aktifkan%20Fitur%20Touchpad)
-  - [Panduan Asli](https://osxlatitude.com/forums/topic/5966-details-about-the-smart-touchpad-driver-features/)
-- [Cara Dual Boot Dengan Windows 10 / 11](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Dual%20Boot%20Windows%2010)
-- [Tools Hackintosh](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Hackintosh%20Tools)
-- [Tentang Keyboard](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Keyboard)
-- [Paduan Singkat Installasi Hackintosh](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Panduan%20Instalasi)
-  - [Panduan Asli Dortania](https://dortania.github.io/OpenCore-Install-Guide/)
-- [Setelah Menginstall Hackintosh](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Post%20Installation)
-  - [Lebih Lengkapnya](https://dortania.github.io/OpenCore-Post-Install/)
-- [Score Test Benchmark](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB-SERIES/tree/main/Score%20Test%20Benchmark)
-
-
-### ⚙️ Spesifikasi Perangkat :
-
-
-| **Category**   | **Component**                 		
-|----------------|--------------------------------------|
-|**Model**		       | Asus X455LAB WX668D	 		            |
-|**Processor**		       |2.0GHz Intel Core i3-5005U	 		            |										      
-|**Grafis Terintegrasi**		       |Intel HD 5500				     		 										       |
-|**RAM**         |4 + 2 GB 1600 MHz DDR3               		   |
-|**Peyimpanan**         |SSD MidasForce 256 GB SATA	 		                |
-|**Layar**       |14 Inch HD LED	1366x768	 		               |										      
-|**Wi-Fi dan Bluetooth**    |Qualcomm Atheros AR9565, 3012	  			     		                |	     
-|**Card Reader**   |Alcor Micro USB	  			     		                         | 	  
-|**Ethernet**    |Realtek RTL8111				 		                    |										      
-|**Audio** 		    |Conexant CX20751/2	(Layout-id: `28`)			 		                 |
-|**Keyboard dan Touchpad**       |PS2 Keyboard & ETD0108 Elan Touchpad |		
-
-[**Panduan Pengguna Asus X455LA (PDF)**](https://www.asus.com/id/supportonly/x455la/helpdesk_manual/?model2Name=X455LA)
-
-
-
-
-### 🔊 Video dan Audio :  
-
-| Feature                              | Status | Dependency          |
-| :----------------------------------- | ------ | ------------------- |
-| Akselerasi Grafis Penuh (QE/CI)      | ✅   | `WhateverGreen.kext`  |
-| Port HDMI                            | ✅   | `WhateverGreen.kext`  |
-| Kamera internal                      | ✅   | `SSDT-HCK.aml`            |
-| DVD internal                         | ✅   | `SSDT-HCK.aml`            |
-| Rekaman Audio                        | ✅   | `AppleALC.kext` dengan Layout ID = 28 dan `SSDT-HCK.aml`   |
-| Pemutaran Audio                      | ✅   | `AppleALC.kext` dengan Layout ID = 28 dan `SSDT-HCK.aml`   |
-| Pengalihan Output Headphone Otomatis | ✅   | `AppleALC.kext` dengan Layout ID = 28 dan `SSDT-HCK.aml`   |
-| Port Audio.                          | ✅   | `AppleALC.kext` dengan Layout ID = 28 dan `SSDT-HCK.aml`   |
-
-
-### 💡 Daya, Isi Daya, Tidur, dan Hibernasi :
-
-| Feature                              | Status | Dependency.         |
-| :----------------------------------- | ------ | ------------------- |
-| Indikator Persentase Baterai         | ✅   | `ECEnabler.kext`            | 
-| iGPU Power Management                | ✅   | `XCPM`, diaktifkan dengan [`SSDT-PM.aml`](https://github.com/Piker-Alpha/ssdtPRGen.sh) |
-| XHCI Sleep                           | ✅   | `SSDT-HCK.aml` |  |
-| Hibernate                            | ✅   | Patch OC |   
-
-
-### ᯤ Input/ Output :
-
-| Feature                              | Status | Dependency          |
-| :----------------------------------- | ------ | ------------------- |
-| WiFi                                 | ✅   | `AirPortAtheros40.kext`  |
-| Bluetooth                            | ✅   | `Ath3kBT.kext`  |
-| Ethernet                             | ✅   | `RealtekRTL8111.kext`  |
-| USB 2.0, USB 3.0                     | ✅   | `USBToolBox.kext`
-| Port VGA                             | ✅   | `WhateverGreen.kext` |
-
-
-### 🖥 Layar, TrackPad, dan Keyboard :
-
-| Feature                              | Status | Dependency          |
-| :----------------------------------- | ------ | ------------------- |
-| Penyesuaian Kecerahan  | ✅  | `WhateverGreen.kext`, `SSDT-HCK.aml`|
-| Touchpad               | ✅  | `ApplePS2SmartTouchPad.kext` |
-| Papan Ketik bawaan     | ✅  | `ApplePS2SmartTouchPad.kext` |
-| FN Keys        | ✅  | `AsusFnKeys.kext`, `SSDT-HCK.aml`, `Patch OC`|
-
-### 🔆 Fitur Fitur Eksklusif macOS :
-
-| Feature                              | Status | Dependency          |
-| :----------------------------------- | ------ | ------------------- |
-| iCloud, iMessage, FaceTime           | ✅   | ID Apple yang Masuk Daftar Putih, SMBIOS yang Valid  |
-| Time Machine                         | ✅   | Bawaan  |
-| Night Vission                        | ✅   | Bawaan  |
-
-
-### ☹️ Tidak Berfungsi :
-
-| Feature                              | Status | Dependency          |
-| :----------------------------------- | ------ | ------------------- |
-| Airdrop                              | ❌   | Tidak berfungsi dengan wifi atheros. |
-| Gesture MacOS                        | ❌   | Terjebak pada emulasi mouse. |
-| Pembaca Kartu                        | ❌   | Tidak diuji. |
-
-
-
-## :white_check_mark: Versi MacOS yang telah berhasil dijalankan:
-
-<details>
-<summary><strong>Klik Untuk Melihat</strong></summary>
-
-- [x] Sierra (Tested, Opencore, Olarila, Installer) 
-- `Tidak Direkomendasikan`
-  - Kext wifi harus dipasang di S/L/E (system/library/extension) 
-  - Tidak bisa sleep atau sleep terkadang gagal
-- [x] High Sierra (Tested, Opencore, Olarila Installer) 
-- `Tidak Direkomendasikan`
-  - Kext wifi harus dipasang di S/L/E (system/library/extension)
-  - Tidak bisa sleep atau sleep terkadang gagal
-- [x] Mojave (Tested, Opencore, Online Installer)
-- `Direkomendasikan`
-- [x] Catalina (Tested, Opencore, Online Installer)
-- `Direkomendasikan`
-- [x] Bigsur (Tested, Opencore, Online Installer)
-- `Direkomendasikan`
-  - Bagi Pengguna wifi atheros bar menu wifi hanya menunjukkan  sinyal wifi lemah
-- [x] Monterey (Tested, Opencore, Olarila Installer) 
-- `Direkomendasikan`
-  - Bagi Pengguna wifi atheros, wifi/bluetooth sudah tidak berjalan ( End Of Live )
-  - Solusinya dengan mengganti kartu nirkabel yang didukung seperti wifi intel atau dongle wifi
-- [ ] Ventura (End Support)
-- `CPU Generasi broadwell sudah tidak didukung lagi`
-
-</details>
-
-## 🔍 Konfigurasi Bios :
-
-<details>
-<summary><strong>Klik Untuk Melihat</strong></summary>
-
-*  *Security* → Secure Boot → `Disabled`
-*  *Intel* Virtualization → `Enabled`
-*  *VT-d* → `Enabled`
-*  *Graphics Configuration* → DVMT Pre-Allocation → `64M` 
-*  *USB Configuration* → XHCI Pre-Boot Mode → `Smart Auto`
-*  *SATA Mode* → `AHCI`
-*  *Boot* → Launch CSM → `Disabled`
-
-**Cara Memasuki Bios:**\
-Tekan **F2** 
-
-</details>
-
-##  👑 Konten Folder EFI (Opencore)
-
-<details>
-<summary><strong>Klik Untuk Melihat</strong></summary>
-
-```
-├── EFI
-│   ├── BOOT
-│   │   └── BOOTx64.efi
-│   └── OC
-│       ├── ACPI
-│       │   ├── SSDT-AC0.aml.aml
-│       │   ├── SSDT-ALS0.aml
-│       │   ├── SSDT-BATT.aml
-│       │   ├── SSDT-EC.aml
-│       │   ├── SSDT-FN.aml
-│       │   ├── SSDT-GPRW.aml
-│       │   ├── SSDT-HPET.aml
-│       │   ├── SSDT-MEM2.aml
-│       │   ├── SSDT-PNLF.aml
-│       │   ├── SSDT-PRGEN.aml
-│       │   ├── SSDT-PWRB.aml
-│       │   └── SSDT-SBUS-MCHC.aml
-│       ├── config.plist
-│       ├── Drivers
-│       │   ├── HfsPlus.efi
-│       │   ├── OpenCanopy.efi
-│       │   ├── AudioDxe.efi
-│       │   ├── ResetNvram.efi
-│       │   ├── ToggleSipEntry.efi
-│       │   └── OpenRuntime.efi
-│       ├── Kexts
-│       │   ├── AirPortAtheros40.kext
-│       │   ├── ApplePS2SmartTouchPad.kext
-│       │   ├── AsusFnKeys.kext
-│       │   ├── AppleALC.kext
-│       │   ├── Ath3kBT.kext
-│       │   ├── Lilu.kext
-│       │   ├── CPUFriend.kext
-│       │   ├── DisableTurboBoost.kext
-│       │   ├── VirtualSMC.kext
-│       │   ├── ECEnabler.kext
-│       │   ├── FeatureUnlock.kext
-│       │   ├── HibernationFixup.kext
-│       │   ├── RestrictEvents.kext
-│       │   ├── SerialMouse.kext
-│       │   ├── ThermalSolution.kext
-│       │   ├── TrimForce.kext
-│       │   ├── USBToolBox.kext
-│       │   ├── VoltageShift.kext
-│       │   └── WhateverGreen.kext
-│       ├── OpenCore.efi
-│       └── Resources
-│           ├── Font
-│           ├── Image
-│           └── Label
-```
-
-</details>
-
-
-## 💪 Peningkatan
-
-<details>
-<summary><strong>Klik Untuk Melihat</strong></summary>
-
-### SSD MidasForce Sata 256 GB
-Mengganti HDD dengan SSD agar meningkatkan Peforma dan Juga Drive boot utama untuk mesin i
-
-</details>
-
-
-## 🔑 Info penting lainnya terkait proses Hackintosh :
-
-Anda tidak boleh mengikuti video YouTube, karena sering ketinggalan zaman dan memberikan informasi yang salah. EFI prebuilt (EFI oleh pengguna lain yang dapat Anda temukan di internet seperti juga milik saya) bukanlah ide yang baik untuk digunakan, mereka mungkin sudah usang, tidak dibuat dengan benar dan Anda harus ingat bahwa 2 mesin tidak pernah persis sama, sesuatu sekecil revisi BIOS dapat membuat hal-hal tidak berfungsi dengan baik untuk Anda sedangkan untuk pengguna yang membuat EFI berfungsi dengan baik. Benar-benar menjauh dari distro macOS, yang dimodifikasi, bajakan (ya Anda dapat membajak sesuatu meskipun gratis, macOS adalah perangkat lunak berhak cipta, jika Anda mengunduhnya dari server Apple secara langsung seperti panduan Dortania melakukannya dengan sangat baik, jika Anda mengunduh beberapa unggahan ulang di situs lain itu adalah salinan bajakan), dimodifikasi (hari ini di zaman modern kami tidak lagi memodifikasi file macOS, kami melakukan injeksi dan tambalan cepat saat booting), terisi bloatware, dan terkadang bahkan gambar macOS berisi malware. Distro umum di luar sana adalah: Olarila, Niresh, iATKOS atau apa saja yang mengklaim sebagai gambar macOS "universal" atau hanya unggah ulang macOS. Saya juga tidak akan menyarankan menggunakan Clover lagi, hari ini dianggap sampah usang dan membengkak, Anda harus benar-benar menggunakan OpenCore daripada Clover.
-
-Jika Anda terlalu malas untuk membaca semua itu, inilah ringkasan kecil dari apa yang saya katakan :
-
-1. jangan ikuti panduan YouTube
-2. jangan gunakan EFI prebuilt (pengguna lain).
-3. jangan menggunakan macOS distro = jangan mengunduh macOS dari sumber lain selain Apple secara langsung (panduan Dortania di atas memiliki petunjuk untuk mendapatkan gambar macOS dari Apple secara langsung dan menggunakannya di Windows, macOS, dan Linux)
-4. Anda sebaiknya tidak menggunakan Clover lagi dan sebagai gantinya gunakan OpenCore
-
-<details>
-  <summary><strong><ins> 🔭 Muat Lebih Banyak</ins></strong></summary>
-  
-  ### Konfigurasi OpenCore
-
-Untuk menambahkan SSDT, Kexts, dan Driver Firmware Anda untuk membuat snapshot dari folder EFI yang terisi ([link](https://dortania.github.io/OpenCore-Install-Guide/config.plist/#adding-your-ssdts-kexts-and-firmware-drivers)) gunakan [corpnewt/ProperTree](https://github.com/corpnewt/ProperTree).
-
-**Sanity Checker**
-
-Konfigurasi OpenCore dapat divalidasi dengan mengupload `config.plist` ke [OpenCore Sanity Checker](https://opencore.slowgeek.com/) untuk melakukan pemeriksaan. Ini membantu untuk menemukan masalah dalam konfigurasi dan untuk mengoptimalkan pengaturan.
+# ASUS X455LA / X455LAB — OpenCore Hackintosh (macOS Ventura 13.7.8)
+
+[![OpenCore](https://img.shields.io/badge/OpenCore-1.0.8-blue?style=flat)](https://github.com/acidanthera/OpenCorePkg/releases)
+[![macOS](https://img.shields.io/badge/macOS-Ventura%2013.7.8%20(22H730)-black?style=flat&logo=apple)](https://www.apple.com/macos/ventura/)
+[![SMBIOS](https://img.shields.io/badge/SMBIOS-MacBookPro14%2C1-lightgrey?style=flat)](https://dortania.github.io/OpenCore-Install-Guide/)
+[![Upstream](https://img.shields.io/badge/Forked%20from-JaemanPratama-informational?style=flat&logo=github)](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB)
+
+Konfigurasi **OpenCore 1.0.8** yang sudah disinkronkan langsung dari perangkat **ASUS X455LA / X455LAB** yang berjalan stabil di **macOS Ventura 13.7.8 (22H730)** dengan akselerasi grafis Intel HD 5500 (Metal 2 via OCLP), **ELAN PS/2 Touchpad (`ETD0108`) + native multi-touch gestures**, **Fn Keys tanpa `AsusSMC`**, **Intel Wi-Fi + Bluetooth**, Audio, Baterai, dan S3 Sleep/Wake.
+
+> **PERINGATAN & KEAMANAN (WAJIB DIBACA):**
+> - Repository ini adalah **dokumentasi & referensi** untuk perangkat ASUS X455LA/X455LAB ini — **bukan** paket plug-and-play universal. Pelajari [Dortania OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide/) sebelum memakai EFI ini.
+> - **Semua data sensitif sudah di-redact:**
+>   - `EFI/OC/config.plist` → `PlatformInfo -> Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, dan `ROM`) diganti placeholder (`W00000000001`, `M0000000000000001`, `00000000-0000-0000-0000-000000000000`, `000000000000`). **Wajib generate ulang** identitas unik `MacBookPro14,1` menggunakan [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) sebelum booting!
+>   - `EFI/OC/Kexts/itlwm.kext/Contents/Info.plist` → seluruh kredensial `WiFiConfig` (SSID & password) sudah dikosongkan. Koneksi Wi-Fi dikelola melalui aplikasi **HeliPort**.
+> - Folder `EFI/APPLE/` dan file `.DS_Store` tidak disertakan.
+> - Gunakan dengan risiko Anda sendiri.
 
 ---
 
-**Reset NVRAM**
+## Navigasi Cepat
 
-NVRAM dapat diatur ulang dari pemilih boot OpenCanopy jika entri tambahan ditampilkan di OpenCore ([Tautan](https://www.reddit.com/r/hackintosh/comments/h0jkjl/hide_partitions_from_opencore_boot_screen/))
-
-- Pasang `EFI` dan buka `config.plist` dengan OCC
-- Buka `Misc` -> `Boot` dan atur `HideAuxiliary = NO`
-- Saat reboot pilih `Reset NVRAM` dari alat
-
-**Opsi Boot Default**
-
-Entri boot default dapat diatur dengan `ctrl + enter` jika opsi diizinkan di OpenCore ([Tautan](https://www.reddit.com/r/hackintosh/comments/dze9kw/how_to_change_default_boot_option_for_opencore/))
-
-- Pasang `EFI` dan buka `config.plist` dengan OCC
-- Buka `Misc` -> `Security` dan atur `AllowSetDefault = YES`
-- Di OpenCanopy boot picker atur default dengan `ctrl + enter`
-
-**Tambah Entri Boot**
-
-Untuk menambahkan entri boot untuk OpenCore, masukkan bios (F2 di pos)
-
-- Pilih `Boot` -> `Tambah Opsi Boot Baru`
-   - Pilih `Tambah opsi boot`: OpenCore
-   - Pilih `Path untuk opsi boot`: \EFI\BOOT\BOOTx64.efi
-   - Pilih `Buat`
-- Tekan `ESC` dan pindahkan `OpenCore` ke posisi pertama
-- Simpan perubahan dan mulai ulang (F10)
-
-
-
-**Tema Boot**
-
-Karena resolusi boot terbaik dengan 1280x800 memiliki distorsi lebar 1,28 (1024/800), tema boot khusus digunakan dengan gambar terdistorsi terbalik untuk mengimbanginya. Ubah Gambar:
-
-- Buka file `.icns` dengan pratinjau apel
-- Seret dan Jatuhkan gambar `.tiff` ke folder
-- Ubah ukuran lebar Gambar menjadi 78.125% (1024/800)
-- Ubah ukuran area Gambar ke lebar aslinya
-- Simpan Gambar sebagai .png
-- Buat bundel gambar `.icns`
-   ``` sh
-   cd /OpenCore/Utilities/icnspack/
-   ./icnspack image.icns image.png image@2x.png
-   ```
-- Ganti bundle gambar asli
+| Folder / Dokumen | Isi |
+| --- | --- |
+| [`EFI/`](EFI/) | Snapshot EFI OpenCore `1.0.8` aktif (disinkronkan dari ESP internal & sudah di-redact) |
+| [`ACPI/README.md`](ACPI/README.md) | Daftar lengkap 15 SSDT aktif di `EFI/OC/ACPI/`, 29 patch/rename, dan tabel `_Qxx` Fn keys |
+| [`Aktifkan Fitur Touchpad/README.md`](Aktifkan%20Fitur%20Touchpad/README.md) | Fix lengkap **ELAN `ETD0108`** (`ps2rst=0`), sleep/wake, anti-jumping cursor, & gestures |
+| [`Keyboard/README.md`](Keyboard/README.md) | Mapping lengkap `Fn+F1`–`F12`, `Fn+Arrow`, `Pause`, `PrtSc`, `Delete`, dan `Alt`↔`Command` |
+| [`Panduan Instalasi/README.md`](Panduan%20Instalasi/README.md) | Setting BIOS, persiapan OpenCore `1.0.8`, `GenSMBIOS`, SIP `0x803`, & instalasi Ventura |
+| [`Post Installation/README.md`](Post%20Installation/README.md) | OCLP Root Patch, HeliPort `1.5.0`, Bluetooth TWS tip, Firefox ESR vs Chrome, `pmset`, shortcuts |
+| [`Dual Boot Windows 10/`](Dual%20Boot%20Windows%2010/) | Panduan dual boot Windows 10/11 (arsip upstream) |
+| [`SECURITY.md`](SECURITY.md) | Kebijakan keamanan & sanitasi data sensitif di repository ini |
 
 ---
 
-## Alat yang digunakan : Opencore Configurator, Opencore EFI Bootloader, MaciASL, Hackintool, IORegistryExplorer
-- https://mackie100projects.altervista.org/download-opencore-configurator/
-- https://github.com/acidanthera/OpenCorePkg/releases
-- https://github.com/acidanthera/MaciASL
-- https://github.com/headkaze/Hackintool
-- https://karabiner-elements.pqrs.org
-- https://software.intel.com/content/www/us/en/develop/articles/intel-power-gadget.html
+## Spesifikasi Perangkat (Live Verified)
 
-## Kexts penting untuk diperbarui untuk setiap versi macOS
-- https://github.com/acidanthera/WhateverGreen
-- https://github.com/acidanthera/Lilu
-- https://github.com/acidanthera/AppleALC
+| Komponen | Detail |
+| --- | --- |
+| **Model** | ASUS X455LA / X455LAB (Broadwell-U) |
+| **Bootloader** | OpenCore `1.0.8` (RELEASE) — `BOOTx64.efi` & `OpenCore.efi` terverifikasi SHA-256 |
+| **OS Teruji** | macOS Ventura `13.7.8` (Build `22H730`, Kernel Darwin `22.6.0`) |
+| **SMBIOS** | `MacBookPro14,1` (`Mac-B4831CEBD52A0C4C.plist` XCPM) |
+| **CPU** | Intel Core i3-5005U @ 2.00 GHz (2 Core / 4 Thread, Broadwell-U) |
+| **iGPU** | Intel HD Graphics 5500 (`0x8086:0x1616`, rev `0x0009`) — 1536 MB, Metal 2 (via OCLP) |
+| **RAM** | 12 GB DDR3 1600 MHz (8 GB + 4 GB) |
+| **Storage Utama** | MidasForce SSD 256 GB SATA (`disk0`, TRIM: **Yes**) |
+| **Storage Sekunder** | Seagate `ST500LT012-1DG142` 500 GB SATA HDD (`disk2`) |
+| **Layar** | Internal 14" `1366 × 768`, 24-bit ARGB8888 (`AppleBacklightDisplay`) |
+| **Wi-Fi** | Intel Dual Band Wireless-AC (`0x8086:0x095a`) — `itlwm.kext` `2.3.0` + `HeliPort` `1.5.0` |
+| **Bluetooth** | Intel Bluetooth USB (`0x8087:0x0a2a`) — `IntelBluetoothFirmware` + `IntelBTPatcher` + `BlueToolFixup` |
+| **Ethernet** | Realtek RTL8111/8168/8411 (`0x10ec:0x8168`) — `RealtekRTL8111.kext` |
+| **Audio** | Conexant CX20751/2 (`0x14f1:0x510f`, rev `0x100100`, `layout-id: 28` / `0x1c`) |
+| **Webcam** | Realtek USB Camera (`0x0bda:0x57b5`) pada port internal `HS04` |
+| **Keyboard & Touchpad** | PS/2 Keyboard (`PS2K`) & ELAN PS/2 Touchpad (`ETD0108` / `SYN0A00`, IRQ `12`) |
 
-## ACPI-Patching Tools
+> Catatan perbedaan dari repo upstream (`JaemanPratama/Hackintosh-Asus-X455LAB`): kartu Wi-Fi/BT pada unit ini telah diganti dari **Qualcomm Atheros AR9565/3012** menjadi **Intel Wireless-AC (`0x8086:0x095a`) + Intel BT (`0x8087:0x0a2a`)**, RAM `12 GB`, dan ditambah HDD sekunder `500 GB`.
 
-- [Piker-Alpha/ssdtPRGen](https://github.com/Piker-Alpha/ssdtPRGen.sh)
-- [corpnewt/SSDTTime](https://github.com/corpnewt/SSDTTime)
-- [acidanthera/MaciASL](https://github.com/acidanthera/MaciASL)
+---
 
-## ACPI
+## Status Fitur
 
-- [Menambal DSDT/SSDT untuk kontrol lampu latar LAPTOP](https://www.tonymacx86.com/threads/guide-patching-dsdt-ssdt-for-laptop-backlight-control.152659/)
-- [Perbaiki Tombol Pintas Keyboard / Tombol Fungsional](https://www.insanelymac.com/forum/topic/330440-beginners-guide-fix-keyboard-hot-keys-functional-keys/)
-- [RehabMan/OS-X-ACPI-Debug](https://github.com/RehabMan/OS-X-ACPI-Debug)
+### Video & Audio
+| Fitur | Status | Keterangan / Dependency |
+| --- | :---: | --- |
+| Akselerasi Grafis (QE/CI + Metal 2) | ✅ | Intel HD 5500 `1536 MB`, `WhateverGreen` `1.7.1` + **OCLP Root Patch** |
+| Kontrol Brightness + Transisi Halus | ✅ | `SSDT-PNLF.aml` + `-igfxbls` + `SSDT-FN.aml` (`Fn+F5`/`F6`) |
+| HDMI Output | ✅ | Framebuffer `06002616` (`con1`/`con2` type `00080000`) |
+| Internal Speaker & Mic | ✅ | `AppleALC` `1.9.8` (`layout-id: 28`) |
+| Webcam Internal | ✅ | `USBPorts.kext` (`HS04`, `UsbConnector=255`) |
 
-## PCI
+### Daya, Baterai & Sleep
+| Fitur | Status | Keterangan / Dependency |
+| --- | :---: | --- |
+| Indikator Baterai & AC Adapter | ✅ | `SMCBatteryManager` `1.3.8` + `ECEnabler` `1.0.6` + `SSDT-BATT.aml` + `SSDT-AC0.aml` |
+| CPU Power Management (XCPM) | ✅ | `machdep.xcpm.mode = 1` (`500 MHz`–`2000 MHz`), `CPUFriend` `1.3.0` + `SSDT-PRGEN.aml` |
+| S3 Sleep / Wake | ✅ | `SSDT-GPRW.aml` + `HibernationFixup` `1.5.4` (touchpad tetap hidup setelah wake) |
+| SSD TRIM | ✅ | `ThirdPartyDrives = True` (`TRIM Support: Yes` pada `disk0`) |
+| Hibernate (`S4`) | ⚠️ | Tidak direkomendasikan di Hackintosh (`pmset` default `hibernatemode 3`; opsional set `0`) |
 
-- [OpenCore tanpa akselerasi keyboard/touchpad/gpu](https://www.olarila.com/topic/6730-opencore-no-keyboardtouchpadgpu-accelleration/?tab=comments#comment-86076)
-- [Cara menambahkan properti perangkat untuk OpenCore](https://www.youtube.com/watch?v=hD0kpsQHIIc)
+### Jaringan & Input/Output
+| Fitur | Status | Keterangan / Dependency |
+| --- | :---: | --- |
+| Intel Wi-Fi (`0x8086:0x095a`) | ✅ | `itlwm.kext` `2.3.0` + `HeliPort.app` `1.5.0` (`-noht40 itlwm_cc=ID`) |
+| Intel Bluetooth (`0x8087:0x0a2a`) | ✅ | `IntelBluetoothFirmware` `2.4.0` + `IntelBTPatcher` `2.4.0` + `BlueToolFixup` `2.7.2` + NVRAM keys |
+| Ethernet Realtek RTL8111 | ✅ | `RealtekRTL8111.kext` `3.0.0` (bundle `3.0.4`) |
+| USB Port Mapping (`MacBookPro14,1`) | ✅ | `USBPorts.kext`: `XHC` 6 port (`HS01`, `HS02`, `HS03`, `HS04` internal cam, `HS05` internal BT, `HS08`) + `EHC1` `PR01` |
+| USB 3.0 SuperSpeed (`SSP*`) | ⚠️ | Belum dipetakan di `USBPorts.kext` (port berjalan di kecepatan USB 2.0 HS) |
+| AirDrop / Continuity | ❌ | Keterbatasan driver `itlwm` (bukan native Broadcom `IO80211`) |
+| SD Card Reader | ❔ | Belum diuji |
 
-## Tidur
+### Touchpad, Keyboard & Sistem
+| Fitur | Status | Keterangan / Dependency |
+| --- | :---: | --- |
+| ELAN PS/2 Touchpad (`ETD0108`) | ✅ | `VoodooPS2Controller` `2.3.7` + `VoodooInput` `1.1.6` + boot-arg **`ps2rst=0`** |
+| Multi-Touch Gestures Native macOS | ✅ | Emulasi **Magic Trackpad 2** penuh (scroll, pinch, swipe 3/4 jari, System Settings) |
+| Touchpad Sleep / Wake | ✅ | `MouseWakeFirst = true` + `WakeDelay = 500` ms |
+| Touchpad Bebas Jumping Cursor | ✅ | **`AsusSMC.kext` dinonaktifkan** (menghilangkan EC polling), `MouseSampleRate = 100`, `UseHighRate = false`, `QuietTimeAfterTyping = 100 ms` |
+| Fn Keys (Brightness, Volume, Media, Mission Control, Launchpad) | ✅ | Langsung lewat `SSDT-FN.aml` → `Notify (\_SB.PCI0.LPCB.PS2K, ...)` tanpa `AsusSMC` |
+| `Alt` ↔ `Command` Swap | ✅ | `Swap command and option = true` di `VoodooPS2Keyboard.kext` |
+| `Fn+F2` / `Fn+F8` / `Fn+F9` | ❌ | Terikat kontrol WMI/ATK ASUS (`ATKD`), tidak dikirim sebagai scancode PS/2 tanpa `AsusSMC` |
+| App Sandbox / Firefox / Zen | ✅ | **`AMFIPass.kext` `1.4.1`** menggantikan `amfi=0x80` (memperbaiki crash `EXC_GUARD`) |
+| Boot Picker | ℹ️ | `ShowPicker = False`, `Timeout = 0` (langsung boot macOS; tahan `Esc` saat boot untuk membuka picker) |
 
-- [Apa perbedaan antara hibernatemode=0 dan hibernatemode=3](https://www.tonymacx86.com/threads/what-is-different-between-hibernatemode-0-and-hibernatemode-3.164030/)
-- [Cara Memilih Mode Tidur Mac](https://mackeeper.com/blog/post/366-do-you-know-what-sleep-mode-is-the-best-for-your-mac/)
+---
 
-## Manajemen daya
+## Ringkasan 5 Fix Penting pada Build Ini
 
-- [Apa yang dilakukan -xcpm?](https://www.reddit.com/r/hackintosh/comments/85e8hn/what_does_xcpm_do/)
-- [X86PlatformPlugin Customization und Anpassung – Perfektes Speedstepping](https://www.hackintosh-forum.de/forum/thread/48025-cpufriend-guide-hwp-speedstep-x86platformplugin-vs-acpi-smc-platformplugin/)
+1. **Fix ELAN PS/2 Touchpad (`ETD0108`) Timeout di macOS Modern**
+   - Sebelumnya `ApplePS2SmartTouchPad.kext` (`4.6.8`) gagal dimuat di Ventura karena missing kernel symbols, sementara `VoodooPS2Controller.kext` default selalu timeout: `ApplePS2Controller: Timed out on input stream 1.`
+   - **Fix:** tambahkan boot-arg **`ps2rst=0`** (melewati reset controller i8042 saat boot yang mengunci port AUX pada ASUS X455LA) + pakai `VoodooPS2Controller` `2.3.7` + `VoodooInput` `1.1.6` (dan **jangan** gunakan `VoodooPS2FocalTech.kext` / `VoodooPS2Mouse.kext`).
+   - Detail lengkap: [`Aktifkan Fitur Touchpad/README.md`](Aktifkan%20Fitur%20Touchpad/README.md).
 
-## Keamanan
+2. **Fix Jumping Cursor & Performa EC Lebih Ringan (`AsusSMC` Off)**
+   - Timer polling EC periodik milik `AsusSMC.kext` (`refreshFan` / `refreshALS`) mengganggu bus EC/PS2 dan menyebabkan kursor melompat/tersendat saat digeser pelan.
+   - **Fix:** nonaktifkan `AsusSMC.kext` dan pindahkan seluruh `Fn` key (`_Q0C`–`_Q0F`, `_Q13`–`_Q15`, `_Q6C`–`_Q6F`, `_Q71`–`_Q73`) langsung ke `Notify (\_SB.PCI0.LPCB.PS2K, ...)` di `EFI/OC/ACPI/SSDT-FN.aml`.
+   - Detail lengkap: [`Keyboard/README.md`](Keyboard/README.md) & [`ACPI/README.md`](ACPI/README.md).
 
-- [OpenCore Post-Install: Apple Secure Boot](https://dortania.github.io/OpenCore-Post-Install/universal/security/applesecureboot.html#what-is-apple-secure-boot)
-- [Melindungi data di beberapa lapisan](https://developer.apple.com/news/?id=3xpv8r2m)
-- [Volume snapshot? com.apple.os.update-xxxxxx di Disk Utility](https://discussions.apple.com/thread/252032330)
-- [Perubahan APFS di Big Sur: cara Time Machine mencadangkan ke APFS, dan lainnya](https://eclecticlight.co/2020/06/29/apfs-changes-in-big-sur-how-time-machine-backs-up-to-apfs-and-more/)
-- [Volume Sistem Bertanda Tangan Big Sur: perlindungan keamanan tambahan](https://eclecticlight.co/2020/06/25/big-surs-signed-system-volume-added-security-protection/)
-- [Apakah volume sistem Big Sur disegel?](https://eclecticlight.co/2020/11/30/is-big-surs-system-volume-sealed/)
+3. **Fix Firefox / Zen Crash (`EXC_GUARD: ILLEGAL_MOVE on mach port`)**
+   - Boot-arg global `amfi=0x80` merusak validasi sandbox/Hardened Runtime pada child process `plugin-container` di macOS Ventura+.
+   - **Fix:** hapus `amfi=0x80` dan ganti dengan **`AMFIPass.kext` `1.4.1`** (resmi dari OCLP, dimuat tepat setelah `Lilu.kext`).
 
-## Kesalahan
+4. **Fix Intel Bluetooth Tidak Mau ON di Ventura**
+   - Firmware sudah termuat tetapi `bluetoothd` stuck di `PowerManager power state is 0` (`BT_ERROR_STACK_NOT_READY`).
+   - **Fix:** tambahkan `bluetoothExternalDongleFailed = <00>` dan `bluetoothInternalControllerInfo = <0000000000000000000000000000>` di `NVRAM -> Add` dan `NVRAM -> Delete` (`7C436110-AB2A-4BBB-A880-FE41995C9F82`).
 
-- [Kode Error Filevault](https://support.addigy.com/support/solutions/articles/8000056056-filevault-error-codes)
-- [Perbaiki Mac Anda yang macet saat dienkripsi dengan FileVault](https://www.macissues.com/2014/12/16/fix-your-mac-stuck-on-encrypting-with-filevault/)
-- [FileVault Stuck saat Enkripsi Dijeda](https://forums.macrumors.com/threads/filevault-stuck-on-paused-encryption.1952148/)
-- [FileVault Stuck on Pause](https://apple.stackexchange.com/questions/160161/filevault-stuck-on-pause)
+5. **Fix Intel Wi-Fi Stabil (`itlwm` + `HeliPort`)**
+   - `AirportItlwm` sebelumnya mengalami ~48.5% packet errors (`Ierrs`). Berpindah ke **`itlwm.kext` `2.3.0`** + **`HeliPort.app` `1.5.0`** dengan boot-arg `-noht40 itlwm_cc=ID` jauh lebih stabil.
+   - *(Catatan browser OCLP HD 5500: Chromium/Chrome M152+ telah menghapus backend ANGLE OpenGL di macOS; gunakan **Firefox ESR** atau **Safari** untuk performa mulus — detail di [`Post Installation/README.md`](Post%20Installation/README.md).)*
 
-## Tombol FN
+---
 
-- [Kecerahan Keyboard FN ASUS UX32VD macOS 11.1](https://github.com/hieplpvip/AsusSMC/issues/93)
-- [Perbaiki Tombol Pintas Keyboard / Tombol Fungsional](https://www.insanelymac.com/forum/topic/330440-beginners-guide-fix-keyboard-hot-keys-functional-keys/)
-- [PANDUAN: Cara Memperbaiki Hotkey Kecerahan di DSDT](https://www.insanelymac.com/forum/topic/305030-guide-how-to-fix-brightness-hotkeys-in-dsdt/)
-- [Menambal DSDT/SSDT untuk kontrol lampu latar LAPTOP](https://www.tonymacx86.com/threads/guide-patching-dsdt-ssdt-for-laptop-backlight-control.152659/)
+## Ringkasan Konfigurasi OpenCore (`EFI/OC/config.plist`)
 
-### Haruskah saya membuat hackintosh atau membeli Mac?
+### Boot Arguments (`NVRAM -> 7C436110-AB2A-4BBB-A880-FE41995C9F82`)
+```text
+revpatch=auto revblock=auto -hbfx-dump-nvram -hbfx-disable-patch-pci hbfx-patch-pci=XHC,IMEI,IGPU -noht40 itlwm_cc=ID -igfxbls igfxrpsc=1 ps2rst=0
+```
+- `csr-active-config` = `<03080000>` (`0x803`: mengizinkan kext unsigned, root FS patch, dan unauthenticated root — **wajib** untuk OCLP Root Patch HD 5500 di Ventura; **jangan** di-enable ulang lewat *Toggle SIP* di picker).
+- `bluetoothExternalDongleFailed` = `<00>`
+- `bluetoothInternalControllerInfo` = `<0000000000000000000000000000>`
+- `prev-lang:kbd` = `<656e2d55533a30>` (`en-US:0`)
+- `Misc -> Boot -> ShowPicker` = `False`, `Timeout` = `0`
+- `Misc -> Debug -> AppleDebug` = `False`, `ApplePanic` = `True`, `Target` = `0`, `SysReport` = `False`
+- `Misc -> Security -> SecureBootModel` = `Disabled`, `Vault` = `Optional`, `ScanPolicy` = `0`, `DmgLoading` = `Signed`
 
-Jika Anda harus bertanya, beli saja Mac. Anda akan menghabiskan lebih banyak uang dan memiliki kemampuan ekspansi yang jauh lebih sedikit, tetapi keamanan dan dukungan yang Anda dapatkan dengan Mac mungkin membuat harga premium sepadan.
+### DeviceProperties (`PciRoot(0x0)/Pci(0x2,0x0)` — Intel HD Graphics 5500)
+| Key | Value (hex) | Keterangan |
+| --- | --- | --- |
+| `AAPL,ig-platform-id` | `06002616` | Broadwell mobile (`0x16260006`) |
+| `device-id` | `16160000` | Intel HD Graphics 5500 |
+| `framebuffer-patch-enable` | `01000000` | Aktifkan patch WhateverGreen |
+| `framebuffer-mobile` | `01000000` | Mobile framebuffer |
+| `framebuffer-stolenmem` | `00003001` | 19 MB |
+| `framebuffer-fbmem` | `00009000` | 9 MB |
+| `framebuffer-unifiedmem` | `00000060` | 1536 MB VRAM |
+| `framebuffer-con1-type` / `con2-type` | `00080000` | HDMI output |
+| `enable-hdmi20` | `01000000` | Dukungan HDMI |
+| `hda-gfx` | `onboard-1` | Audio HDMI (juga di `Pci(0x1B,0x0)`) |
 
-Meskipun proses hackintosh telah disederhanakan akhir-akhir ini, ini masih melibatkan sedikit mengutak-atik.
+`PciRoot(0x0)/Pci(0x1B,0x0)` → `layout-id = 1c000000` (`28` decimal, Conexant CX20751/2).
 
-Jika Anda suka mengotak-atik, maka Anda mungkin ingin mencobanya. Anda dapat membuat roket dari sebuah mesin, penuh sesak dengan penyimpanan murah dengan biaya sepersekian dari harga Mac yang setara.
-  
-  </details>
-  
+### Kexts (`EFI/OC/Kexts/`)
+| Kext | Versi | Status | Min/Max Kernel | Fungsi |
+| --- | :---: | :---: | :---: | --- |
+| `Lilu.kext` | `1.7.2` | ✅ ON | — | Core kernel patcher |
+| `AMFIPass.kext` | `1.4.1` | ✅ ON | Min `20.0.0` | Patch AMFI selektif untuk OCLP (pengganti `amfi=0x80`) |
+| `VirtualSMC.kext` | `1.3.8` | ✅ ON | — | Emulasi SMC |
+| `SMCProcessor.kext` | `1.3.8` | ✅ ON | — | Sensor suhu CPU |
+| `SMCSuperIO.kext` | `1.3.8` | ✅ ON | — | Sensor Super I/O |
+| `SMCBatteryManager.kext` | `1.3.8` | ✅ ON | — | Manajemen baterai |
+| `ECEnabler.kext` | `1.0.6` | ✅ ON | — | Pembacaan field EC > 8-bit |
+| `WhateverGreen.kext` | `1.7.1` | ✅ ON | — | Patch iGPU Intel HD 5500 & backlight |
+| `AppleALC.kext` | `1.9.8` | ✅ ON | — | Audio Conexant CX20751/2 (`layout-id: 28`) |
+| `CPUFriend.kext` | `1.3.0` | ✅ ON | — | Optimasi XCPM (`SSDT-PRGEN.aml`) |
+| `CpuTscSync.kext` | `1.1.2` | ✅ ON | — | Sinkronisasi TSC CPU |
+| `HibernationFixup.kext` | `1.5.4` | ✅ ON | — | Perbaikan sleep/wake |
+| `RestrictEvents.kext` | `1.1.6` | ✅ ON | — | Penanganan kompatibilitas CPU/memori/OTA |
+| `itlwm.kext` | `2.3.0` | ✅ ON | — | Driver Wi-Fi Intel (dikelola via HeliPort; `WiFiConfig` di-redact) |
+| `IntelBluetoothFirmware.kext` | `2.4.0` | ✅ ON | — | Firmware Bluetooth Intel (`0x8087:0x0a2a`) |
+| `IntelBluetoothInjector.kext` | `2.4.0` | ✅ ON | Max `20.99.99` | Khusus Big Sur & lebih lama |
+| `BlueToolFixup.kext` | `2.7.2` | ✅ ON | Min `21.0.0` | Khusus Monterey / Ventura+ |
+| `IntelBTPatcher.kext` | `2.4.0` | ✅ ON | Min `21.0.0` | Khusus Monterey / Ventura+ |
+| `RealtekRTL8111.kext` | `3.0.0` (`3.0.4`) | ✅ ON | — | Driver Ethernet Gigabit |
+| `USBPorts.kext` | `1.0` | ✅ ON | — | USB Port Map (`MacBookPro14,1`) |
+| `VoodooPS2Controller.kext` | `2.3.7` | ✅ ON | — | Controller PS/2 (`MouseWakeFirst=true`, `WakeDelay=500`) |
+| `↳ VoodooInput.kext` | `1.1.6` | ✅ ON | — | Magic Trackpad 2 emulation |
+| `↳ VoodooPS2Keyboard.kext` | `2.3.7` | ✅ ON | — | Keyboard (`Swap command and option=true`, `Pause→Play/Pause`, `Breakless PS2`) |
+| `↳ VoodooPS2Trackpad.kext` | `2.3.7` | ✅ ON | — | ELAN `ETD0108` (`MouseSampleRate=100`, `UseHighRate=false`, `QuietTimeAfterTyping=100ms`) |
+| `↳ VoodooPS2Mouse.kext` | `2.3.7` | ⛔ OFF | — | Dinonaktifkan agar tidak bentrok dengan `ApplePS2Elan` |
+| `AsusSMC.kext` | `1.4.1` | ⛔ OFF | — | Dinonaktifkan (EC polling memicu jumping cursor; Fn keys sudah via `SSDT-FN.aml`) |
+| `ApplePS2SmartTouchPad.kext` | `4.6.8` | ⛔ OFF | — | Legacy (incompatible dengan Ventura; arsip) |
+| `SMCLightSensor.kext` | `1.3.8` | ⛔ OFF | — | Tidak diperlukan |
+| `DisableTurboBoost.kext` | `2.1` | ⛔ OFF | — | Opsional (i3-5005U tidak punya Turbo Boost) |
+| `ThermalSolution.kext` | `1.0` | ⛔ OFF | — | Legacy/opsional |
+| `HoRNDIS.kext` | `9.2` | ⛔ OFF | — | USB tethering Android (opsional) |
 
-## 🤝 Terimakasih Atas Bantuannya :
+### UEFI Drivers (`EFI/OC/Drivers/`)
+- `AudioDxe.efi`, `FirmwareSettingsEntry.efi`, `HfsPlus.efi`, `OpenCanopy.efi`, `OpenPartitionDxe.efi`, `OpenRuntime.efi`, `ResetNvramEntry.efi`, `ToggleSipEntry.efi`.
 
-- [Acidanthera](https://github.com/acidanthera)
-- [Rehabman](https://github.com/RehabMan)
-- [EmlyDinesh](https://github.com/EMlyDinEsHMG)
-- [InsanelyMac](https://www.insanelymac.com)
-- [Olarila](http://olarila.com)
-- [OSXLatitude](https://osxlatitude.com)
-- [Hackintosh Lover](https://t.me/HackintoshLover)
-- [Hackintosh Indonesia](https://id-id.facebook.com/groups/hackintosh.indonesia/)
-- [asepms92](https://github.com/asepms92)
-- [zacharyrs](https://github.com/zacharyrs/GL551JW-Hackintosh)
-- [Google](google.com)
-- [Reddit](https://www.reddit.com/r/hackintosh/)
-- Dan Developer Lainnya
+---
+
+## Struktur Folder `EFI/`
+
+```text
+EFI/
+├── BOOT/
+│   ├── .contentFlavour
+│   ├── .contentVisibility
+│   └── BOOTx64.efi                  (OpenCore 1.0.8)
+└── OC/
+    ├── ACPI/                        (15 SSDT aktif — lihat ACPI/README.md)
+    ├── Drivers/                     (8 driver UEFI)
+    ├── Kexts/                       (27 bundle kext — lihat tabel di atas)
+    ├── Resources/                   (OpenCanopy GoldenGate theme & audio)
+    ├── Tools/
+    ├── OpenCore.efi                 (OpenCore 1.0.8)
+    └── config.plist                 (SMBIOS & ROM di-redact, lolos ocvalidate 1.0.8)
+```
+
+---
+
+## Kredit & Referensi
+- [JaemanPratama/Hackintosh-Asus-X455LAB](https://github.com/JaemanPratama/Hackintosh-Asus-X455LAB) — repository upstream & referensi dasar seri X455L/A455L
+- [asepms92/Hackintosh-ASUS-A455LF-Notebook](https://github.com/asepms92/Hackintosh-ASUS-A455LF-Notebook) — referensi dump DSDT seri A455L/X455L (`_Q13`–`_Q15`, `_Q6C`–`_Q6F`)
+- [Dortania](https://dortania.github.io/OpenCore-Install-Guide/) & [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher) (`AMFIPass.kext` & Broadwell Ventura root patches)
+- [Acidanthera](https://github.com/acidanthera) (`OpenCorePkg`, `Lilu`, `VirtualSMC`, `WhateverGreen`, `AppleALC`, `VoodooPS2`, `CPUFriend`, `RestrictEvents`, `HibernationFixup`)
+- [OpenIntelWireless](https://github.com/OpenIntelWireless) (`itlwm`, `HeliPort`, `IntelBluetoothFirmware`)
+- [hieplpvip/AsusSMC](https://github.com/hieplpvip/AsusSMC) & [0xMisagi/heliport_icons](https://github.com/0xMisagi/heliport_icons) (ikon menu bar modern HeliPort — Issue #207)
+- [1Revenger1/ECEnabler](https://github.com/1Revenger1/ECEnabler), [lvs1974/CpuTscSync](https://github.com/lvs1974/CpuTscSync), [Mieze/RTL8111_driver_for_OS_X](https://github.com/Mieze/RTL8111_driver_for_OS_X)
+- Komunitas Hackintosh Indonesia, InsanelyMac, OSXLatitude, dan Reddit `r/hackintosh`

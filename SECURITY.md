@@ -1,21 +1,10 @@
 # Security Policy
 
-## Supported Versions
+## Sensitive Data Hygiene
+This repository intentionally redacts device-specific identifiers and personal credentials before committing:
+- `EFI/OC/config.plist` → `PlatformInfo -> Generic` (`SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`) uses placeholder values. Users **must** generate unique values with GenSMBIOS.
+- `EFI/OC/Kexts/itlwm.kext/Contents/Info.plist` → `WiFiConfig` SSID and password entries are cleared.
+- `EFI/APPLE/` and `.DS_Store` are excluded via `.gitignore`.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Reporting Issues
+If you spot any accidentally committed sensitive data, broken ACPI/kext configuration, or security concern, please open an issue in this repository without posting real serial numbers, passwords, UUIDs, or hardware MAC addresses.

@@ -1,78 +1,79 @@
-### Masalah Tidur
+# Post Installation — ASUS X455LA / X455LAB (macOS Ventura 13.7.8)
 
-Nonaktifkan Hibernasi: Hibernasi (tangguhkan ke disk atau S4 tidur) tidak didukung di hackintosh. itu bisa menyebabkan masalah jika Anda tidak menonaktifkannya.
+Daftar langkah pasca-instalasi yang digunakan pada unit ini agar seluruh fitur bekerja optimal.
 
-```sh
+---
 
-$ sudo pmset -a hibernatemode 0
+## 1. Akselerasi Grafis Intel HD 5500 (OCLP Root Patch)
+macOS Ventura menghapus dukungan native Intel Broadwell (HD 5500).
+1. Pastikan `EFI/OC/config.plist` sudah memuat:
+   - **`AMFIPass.kext` `1.4.1`** (tepat setelah `Lilu.kext`, **tanpa** boot-arg `amfi=0x80`)
+   - **`csr-active-config` = `<03080000>`** (`0x803`) di `NVRAM -> Add` dan `Delete`
+2. Unduh dan jalankan [OpenCore Legacy Patcher (OCLP)](https://github.com/dortania/OpenCore-Legacy-Patcher/releases) (`2.5.1+`).
+3. Pilih **Post-Install Root Patch → Start Root Patching**, lalu reboot.
+4. Verifikasi di **About This Mac / System Information → Graphics/Displays**:
+   - `Intel HD Graphics 5500`, `VRAM (Dynamic, Max): 1536 MB`, `Metal Support: Metal 2`.
 
-$ sudo rm /var/vm/sleepimage
+> **Peringatan SIP:** Jangan tekan *Toggle SIP* di boot picker OpenCore setelah root patch terpasang. Mengembalikan SIP ke penuh (`00000000`) akan membuat Ventura stuck di logo Apple.
 
-$ sudo mkdir /var/vm/sleepimage
+---
 
-$ sudo pmset -a standby 0
+## 2. Wi-Fi Intel (`itlwm.kext` + `HeliPort.app`)
+- Kredensial Wi-Fi di `EFI/OC/Kexts/itlwm.kext/Contents/Info.plist` sengaja dikosongkan.
+- Install **[HeliPort v1.5.0](https://github.com/OpenIntelWireless/HeliPort/releases/latest)** ke `/Applications/HeliPort.app`.
+- Agar HeliPort otomatis berjalan saat login, buat `~/Library/LaunchAgents/com.openintelwireless.HeliPort.plist`:
+  ```xml
+  <?xml version="1.0" encoding="UTF-8"?>
+  <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+  <plist version="1.0">
+  <dict>
+      <key>Label</key>
+      <string>com.openintelwireless.HeliPort</string>
+      <key>ProgramArguments</key>
+      <array>
+          <string>/Applications/HeliPort.app/Contents/MacOS/HeliPort</string>
+      </array>
+      <key>RunAtLoad</key>
+      <true/>
+  </dict>
+  </plist>
+  ```
+- **Opsional — Ikon Menu Bar Modern (Big Sur / Ventura style):**  
+  Lihat diskusi [OpenIntelWireless/HeliPort#207](https://github.com/OpenIntelWireless/HeliPort/issues/207) (aset 1x & 2x dari `0xMisagi/heliport_icons` cocok untuk layar `1366×768`). Backup `Assets.car` dan `AppIcon.icns` asli sebelum menggantinya, lalu `codesign --force --deep --sign - /Applications/HeliPort.app`.
 
-$ sudo pmset -a autopoweroff 0
+---
 
+## 3. Bluetooth Intel (`0x8087:0x0a2a`) & Tips TWS
+- Pastikan dua key NVRAM berikut ada di `EFI/OC/config.plist` (sudah disertakan):
+  - `bluetoothExternalDongleFailed` = `<00>`
+  - `bluetoothInternalControllerInfo` = `<0000000000000000000000000000>`
+- **Tips jika suara TWS hilang saat call (Discord/Zoom):**  
+  Saat mic + speaker TWS dipakai bersamaan (profil HFP/SCO), Bluetooth Intel di macOS rentan drop. Atur **Input Device** ke **Internal Microphone** laptop, sementara **Output Device** tetap ke **TWS** agar TWS bertahan di mode stereo **A2DP**.
 
-```
+---
 
-### Mengaktifkan Trim
+## 4. Browser di macOS Ventura + OCLP HD 5500
+- **Google Chrome / Brave / Chromium M152+** telah menghapus backend ANGLE OpenGL di macOS dan memaksa Metal modern, sehingga pada GPU Broadwell hasil patch OCLP otomatis jatuh ke `--use-gl=disabled` (software rendering / patah-patah).
+- **Rekomendasi:** gunakan **Safari** (WebKit native) atau **Firefox ESR** (teruji mulus di unit ini: **Firefox `153.8.0esr`**; berkat `AMFIPass.kext` `1.4.1`, bug crash `EXC_GUARD` `plugin-container` sudah tuntas tanpa workaround tambahan).
 
-Jika Anda telah Menginstal MacOS di SSD, Aktifkan TRIM menggunakan perintah berikut:
+---
 
-```sh
+## 5. Keyboard Shortcuts & Trackpad Tuning
+- Lihat perintah lengkap di [`Keyboard/README.md`](../Keyboard/README.md) untuk mengaktifkan `Fn+F3` (Mission Control), `Fn+F4` (Launchpad), `PrtSc` (Select Area Screenshot), dan `Delete` (Move to Trash di Finder).
+- Untuk menghilangkan jeda lepas drag di mode *tap-to-drag*, lihat [`Aktifkan Fitur Touchpad/README.md`](../Aktifkan%20Fitur%20Touchpad/README.md) (opsi `DragLock` atau `Three-Finger Drag`).
 
-$ sudo trimforce enable
+---
 
-```
-<details>
-<summary>Contoh Trim Yang Sudah Diaktifkan</summary>
-<p align="center">
+## 6. TRIM & Power Management (`pmset`)
+- **TRIM** pada SSD sudah aktif otomatis lewat `Kernel -> Quirks -> ThirdPartyDrives = True` (terverifikasi `TRIM Support: Yes`).
+- Untuk S3 Sleep murni (mematikan hibernate/standby agar tidur lebih cepat & menghemat write SSD — *opsional*):
+  ```bash
+  sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0
+  sudo rm -f /var/vm/sleepimage
+  ```
+  *(Pada mesin ini `hibernatemode 3` tetap bisa digunakan dengan normal bersama `HibernationFixup.kext` dan `SSDT-GPRW.aml`.)*
 
-<img src="https://user-images.githubusercontent.com/89202419/175971152-a19c8c41-6355-4552-8671-9259db029a16.png">
-</p>
-</details>
+---
 
-
-### Mengaktifkan macOS HiDPI
-
-Skrip ini dapat mensimulasikan macOS HiDPI pada layar non-retina, dan memiliki Skala "Asli" di Preferensi Sistem.
-Beberapa perangkat memiliki masalah bangun, opsi kedua skrip dapat membantu, itu menyuntikkan EDID yang ditambal, tetapi masalah lain mungkin ada di sini.
-Penskalaan logo mungkin tidak terselesaikan, karena resolusi yang lebih tinggi dipalsukan.
-
-<p align="center">
-<img height="450" width="700" src="https://user-images.githubusercontent.com/89202419/175971707-bcdd59ee-c769-4495-bd9c-d4f6d745de49.png">
-</p>
-
-```
-PERINGATAN: Coba ini dengan risiko Anda sendiri.
-ini dapat memberikan beban yang lebih besar pada kartu grafis Anda !
-```
-
-### Penggunaan
-Download dan gunakan Alat Ini :
-```
-https://github.com/usr-sse2/RDM/releases/tag/2.5.0
-```
-
-<details>
-<summary>Spoiler</summary>
-<p align="center">
-
-<img width="550" height="600" src="https://user-images.githubusercontent.com/89202419/175967801-e5c93181-a086-4e32-8abc-773192180218.png">
-</p>
-</details>
-
-
-
-
-### Mengaktifkan audio and iGPU
-Tanpa patch audio dan video, sistem tidak memiliki suara dan ukuran gpu mem hanya 4MB.
-
-<img src="https://www.tonymacx86.com/data/attachments/237/237778-90fad6d11acef68ae0c9fefa7495c46f.jpg">
-
-Download [WhateverGreen.kext](https://github.com/acidanthera/WhateverGreen/releases) Dan [AppleALC.kext](https://github.com/acidanthera/AppleALC/releases) ke EFI/OC/Kext SSD, WhateverGreen memperbaiki banyak masalah dengan grafis iGPU, AMD, dan Nvidia, AppleALC.kext membantu kami membuat audio berfungsi. Ikuti [panduan](https://www.tonymacx86.com/threads/an-idiots-guide-to-lilu-and-its-plug-ins.260063/) untuk menghasilkan patch Opencore. Id tata letak audio dari Conexant cx20751/2 seharusnya `21` (`28` Juga Berfungsi)
-
-### [Untuk Lebih Lengkapnya ](https://dortania.github.io/OpenCore-Post-Install/)
-
+## Referensi Lengkap
+- [Dortania OpenCore Post-Install Guide](https://dortania.github.io/OpenCore-Post-Install/)
